@@ -1,0 +1,1 @@
+EVE Traders Handbook is a web-based application that runs on PHP5.4+ and MySQL. These instructions will walk you through how to get set up and running.
