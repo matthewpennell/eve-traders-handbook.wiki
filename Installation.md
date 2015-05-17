@@ -63,3 +63,36 @@ At the bottom of the list of entries, add your new site:
 
 Now you can open `http://eve-traders-handbook/` in a browser to load the application!
 
+## Step 4: Setting up the database
+
+If everything has gone according to plan, you should now have a page that says "Whoops, looks like something went wrong." This is because we haven't told ETH what database to use.
+
+Open `http://localhost:8888/phpMyAdmin/` in a new tab. This is phpMyAdmin, a database management application that we will use to set up our data.
+
+First we need to create a database to use. Go to the Databases tab and enter a name for your database in the "Create database" form. Choose `utf8_unicode_ci` for Collation and click Create.
+
+Now we need some data. First, we'll grab all of the static data that CCP makes available - item names and descriptions, blueprint requirements, etc. Visit <https://www.fuzzwork.co.uk/dump/latest/> and download the following files:
+
+* dgmTypeAttributes.sql.bz2
+* eveIcons.sql.bz2
+* industryActivityMaterials.sql.bz2
+* industryActivitySkills.sql.bz2
+* invCategories.sql.bz2
+* invGroups.sql.bz2
+* invMarketGroups.sql.bz2
+* invMetaGroups.sql.bz2
+* invMetaTypes.sql.bz2
+* invTypeMaterials.sql.bz2
+* invTypes.sql.bz2
+* mapSolarSystems.sql.bz2
+* mapRegions.sql.bz2
+
+Now go to phpMyAdmin, select your new database, and go to the Import tab. Select each of the downloaded files in turn and import them (it doesn't matter what order they are imported).
+
+Next we need to add the tables that are part of the ETH application. Still in phpMyAdmin Import tab, select the `eth_database_setup.sql` file from the "eve-traders-handbook" folder. This will create all of the other tables used by the app; check that you now have tables named items, kills, profits, etc.
+
+Visit your app page again. The "Whoops..." message should have disappeared, and now you have the ETH application displayed!
+
+## Step 5: Entering settings
+
+Click on the Settings cog in the top-right of the page.
