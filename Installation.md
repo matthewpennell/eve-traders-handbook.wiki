@@ -115,3 +115,12 @@ Congratulations! You have successfully installed the EVE Traders Handbook! If yo
 
 ## Step 7: Setting up regular kill imports
 
+To automate the import of kill data, we will use a cron job. This is a way to schedule a piece of code to be executed at regular intervals - we are going to tell it to load the import page we used earlier every hour. Note that this means your computer must be on and running Apache/MySQL for the cron to run. On OSX you can use crontab:
+
+* Open a console and type `crontab -e`. This will allow you to enter a new cron task using Vim.
+* Press `i` to enter INSERT mode.
+* Enter your new cron task. We want to call the import script once per hour, so type `0 * * * * /usr/bin/curl --silent --compressed http://localhost:8888/eve-traders-handbook/import/zkillboard`
+* Hit Escape to exit insert mode, then type `ZZ` to save and exit Vim.
+* To check your new task was saved correctly you can enter `crontab -l` (lowercase L).
+
+On Windows you can use Windows Task Scheduler to achieve the same thing. See [this Stack Overflow article for instructions](http://stackoverflow.com/questions/24035090/run-cron-job-on-php-script-on-localhost-in-windows).
