@@ -1,4 +1,4 @@
-Welcome to the EVE Traders Handbook wiki! Here you can find <full installation instructions> and detailed changelog for the ETH web app.
+Welcome to the EVE Traders Handbook wiki! Here you can find [full installation instructions](Installation) and detailed changelog for the ETH web app.
 
 ## Changelog
 
