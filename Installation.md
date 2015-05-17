@@ -95,4 +95,17 @@ Visit your app page again. The "Whoops..." message should have disappeared, and 
 
 ## Step 5: Entering settings
 
-Click on the Settings cog in the top-right of the page.
+Click on the Settings cog in the top-right of the page. First we need to enter an API key from EVE Online. This will allow the app to access your in-game character's invention skill levels, to calculate accurate T2 manufacture figures.
+
+Click the link to visit the API site. A new tab will open with a pre-selected API setting - simply enter a name for the key, and tick the "No Expiry" checkbox before clicking Submit. On the next page, your new API Key ID and Verification Code are shown. Return to the ETH app and click to enter your API key details. Enter the Key ID and Verification Code in the top two fields, then click Save and Update. When the page reloads, you should see a list of your characters in the third field; select the one you plan to use for manufacturing.
+
+Next, let's choose our home region. Start typing in the textbox to find your chosen region, and select it from the dropdown.
+
+Now we are ready to choose which alliances to track. Start typing the name of your alliance in the box, and select it from the dropdown. You can select multiple alliances in this fashion. If you want to remove an entry, click on it in the list below the textbox.
+
+Finally, do the same with star systems.
+
+When you are finished, click Save and Update. Click on the site name in the header to return to the main page.
+
+## Step 6: Importing some kills!
+
