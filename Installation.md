@@ -109,3 +109,9 @@ When you are finished, click Save and Update. Click on the site name in the head
 
 ## Step 6: Importing some kills!
 
+Lastly, let's run the initial import of kills. Go to `http://localhost:8888/eve-traders-handbook/import/zkillboard`. After a few seconds (depending on how many systems you are monitoring) the result of the import will be displayed. Now return to the main page of your site to see the results; you should see a list of all the items that have been lost in your chosen systems by the alliances you are tracking. Try clicking on an item to load the detailed view below the main table, or selecting/deselecting categories from the list on the right.
+
+Congratulations! You have successfully installed the EVE Traders Handbook! If you want to rely on manually importing losses you are finished; but if you'd rather automate the process of pulling data from zKillboard, proceed to Step 7.
+
+## Step 7: Setting up regular kill imports
+
