@@ -1,4 +1,4 @@
-EVE Traders Handbook is a web-based application that runs on PHP5.4+ and MySQL. These instructions will walk you through how to get set up and running.
+**EVE Traders Handbook** is a web-based application that runs on PHP5.4+ and MySQL. These instructions will walk you through how to get set up and running.
 
 ## Step 1: Setting up your environment
 
@@ -15,7 +15,7 @@ Open MAMP/XAMPP and start the Apache and MySQL services running from the control
 
 ## Step 2: Downloading EVE Traders Handbook
 
-ETH lives here on GitHub. That means that you can 'check out' the code onto your own computer, and easily keep up-to-date with any bugfixes or improvements that are made to the source code.
+ETH lives [here on GitHub](https://github.com/matthewpennell/eve-traders-handbook/). That means that you can 'check out' the code onto your own computer, and easily keep up-to-date with any bugfixes or improvements that are made to the source code.
 
 To check out the application:
 
@@ -33,10 +33,12 @@ There are two methods for how to tell Apache where to look for ETH. You can eith
 
 ### Step 3a: Creating a symlink
 
-To run the app under localhost, we need to create a symbolic link (symlink) from Apache's default location to where you downloaded the application.
+To run the app in a folder under localhost, we need to create a symbolic link (symlink) from Apache's default location to where you downloaded the application. In OSX:
 
 * Open a console and navigate to the htdocs folder below the MAMP/XAMPP install.
 * Create a symlink to the `/public` folder inside your copy of the ETH application. On OSX, you can do this by running `ln -s /path/to/app/eve-traders-handbook/public eve-traders-handbook`.
+
+For Windows, see [this article on creating symlinks](http://lifehacker.com/5496652/how-to-use-symlinks-in-windows).
 
 You can now open `http://localhost:8888/eve-traders-handbook/` to load the application!
 
@@ -61,7 +63,7 @@ At the bottom of the list of entries, add your new site:
 
     127.0.0.1    eve-traders-handbook
 
-Now you can open `http://eve-traders-handbook/` in a browser to load the application!
+Save the hosts file. Now you can open `http://eve-traders-handbook/` in a browser to load the application!
 
 ## Step 4: Setting up the database
 
@@ -89,7 +91,7 @@ Now we need some data. First, we'll grab all of the static data that CCP makes a
 
 Now go to phpMyAdmin, select your new database, and go to the Import tab. Select each of the downloaded files in turn and import them (it doesn't matter what order they are imported).
 
-Next we need to add the tables that are part of the ETH application. Still in phpMyAdmin Import tab, select the `eth_database_setup.sql` file from the "eve-traders-handbook" folder. This will create all of the other tables used by the app; check that you now have tables named items, kills, profits, etc.
+Next we need to add the tables that are part of the ETH application. Still in phpMyAdmin's Import tab, select the `eth_database_setup.sql` file from the "eve-traders-handbook" folder. This will create all of the other tables used by the app; check that you now have tables named items, kills, profits, etc.
 
 Visit your app page again. The "Whoops..." message should have disappeared, and now you have the ETH application displayed!
 
