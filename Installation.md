@@ -91,6 +91,8 @@ Now we need some data. First, we'll grab all of the static data that CCP makes a
 
 Now go to phpMyAdmin, select your new database, and go to the Import tab. Select each of the downloaded files in turn and import them (it doesn't matter what order they are imported).
 
+(NB: If you are using a live server, you may find that the import script limits you to 2MB uploads - if any of the tables listed above are larger than that, they will fail to import. In that case, you could consider using a tool like [BigDump](http://www.ozerov.de/bigdump/) to stagger the upload/import of the data to your new database.)
+
 Next we need to add the tables that are part of the ETH application. Still in phpMyAdmin's Import tab, select the `eth_database_setup.sql` file from the "eve-traders-handbook" folder. This will create all of the other tables used by the app; check that you now have tables named items, kills, profits, etc.
 
 Now we have to make sure our app can connect to the database. In a text editor, open the file `app/config/database.php`. Scroll down to around lines 58-60 - these are the connection settings for your MySQL database. You should update the database, username and password values to match the name you gave your database, and the username and password you use to access it (if you have installed MAMP/XAMPP this will be the default install values, often root/root).
