@@ -130,3 +130,9 @@ To automate the import of kill data, we will use a cron job. This is a way to sc
 * To check your new task was saved correctly you can enter `crontab -l` (lowercase L).
 
 On Windows you can use Windows Task Scheduler to achieve the same thing. See [this Stack Overflow article for instructions](http://stackoverflow.com/questions/24035090/run-cron-job-on-php-script-on-localhost-in-windows).
+
+## Important Note: Patch updates
+
+Whenever CCP releases a large patch (roughly every six weeks), there may be changes to the items and attributes in-game. This means that you will need to update your database tables so that the correct data is displayed.
+
+After every patch, go to Step 4 above and re-download the listed files from <https://www.fuzzwork.co.uk/dump/latest/>, then re-import them into your database. No further changes should be necessary, although you may also want to empty the `profits` table to remove any cached and potentially incorrect information.
