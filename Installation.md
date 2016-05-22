@@ -23,11 +23,16 @@ To check out the application:
 * Type `git clone git@github.com:matthewpennell/eve-traders-handbook.git` and hit Enter.
 * This will connect to the GitHub site and download the application into a new folder named "eve-traders-handbook". It could take a few minutes on slower connections.
 
-You now have a complete copy of the ETH application on your computer. If you ever want to update to the latest version of the code, all you have to do is go to the "eve-traders-handbook" folder and run `git pull`. This will pull down all changes that have been made since the last time you updated.
+If this step does not work (for example you might receive an error about [Permission denied (publickey)](https://help.github.com/articles/error-permission-denied-publickey/)) you may not be able to locally clone the repository in this way. Alternative options include:
+
+* Install [GitHub Desktop](https://desktop.github.com/) and clone the app by clicking on the "Clone or Download" button on the [app homepage](https://github.com/matthewpennell/eve-traders-handbook); or
+* Download [the .zip archive of the app](https://github.com/matthewpennell/eve-traders-handbook/archive/master.zip) and unzip it to a convenient location on your computer.
+
+You now have a complete copy of the ETH application on your computer. If you ever want to update to the latest version of the code, all you have to do is go to the "eve-traders-handbook" folder and run `git pull`. This will pull down all changes that have been made since the last time you updated. (This process will not work if you downloaded the .zip archive. In that instance, you will need to re-download the .zip and overwrite the existing files with the new versions.)
 
 ## Step 3: Getting it running
 
-Open a web browser and go to `http://localhost:8888/`. You should see a blank page that says something like "Index of /". If you don't, make sure that Apache is running, and check the Preferences section of MAMP/XAMPP to see what port Apache is running on. If the Apache Port is set to something other than "8888", update it to be "8888" and save, then refresh the web page.
+Open a web browser and go to `http://localhost/` or `http://localhost:8888/`. Depending on your OS, you should either see a blank page that says something like "Index of /", or a welcome page for XAMPP. If you don't, make sure that Apache is running, and check the Preferences section of MAMP/XAMPP to see what port Apache is running on. If the Apache Port is set to something other than "8888" or "80", update it to be "8888" and save, then refresh the web page.
 
 There are two methods for how to tell Apache where to look for ETH. You can either follow step 3a or 3b.
 
@@ -38,13 +43,13 @@ To run the app in a folder under localhost, we need to create a symbolic link (s
 * Open a console and navigate to the htdocs folder below the MAMP/XAMPP install.
 * Create a symlink to the `/public` folder inside your copy of the ETH application. On OSX, you can do this by running `ln -s /path/to/app/eve-traders-handbook/public eve-traders-handbook`.
 
-For Windows, see [this article on creating symlinks](http://lifehacker.com/5496652/how-to-use-symlinks-in-windows).
+For Windows, see [this article on creating symlinks](http://lifehacker.com/5496652/how-to-use-symlinks-in-windows). Alternatively simply copy the `eve-traders-handbook` folder into `C:\xampp\htdocs` (htdocs is where Apache serves different sites from).
 
 You can now open `http://localhost:8888/eve-traders-handbook/` to load the application!
 
 ### Step 3b: Creating a virtual host
 
-Using a virtual host allows you to give the application its own fake URL. In a text editor, open up the virtual hosts file; on MAMP you can find it at `/Applications/MAMP/conf/apache/extra/httpd-vhosts.conf`. At the bottom of the file, add the following code:
+Using a virtual host allows you to give the application its own fake URL. In a text editor, open up the virtual hosts file; on MAMP you can find it at `/Applications/MAMP/conf/apache/extra/httpd-vhosts.conf`, while in XAMPP it will be at `C:\xampp\apache\conf\extra\httpd-vhosts`. At the bottom of the file, add the following code:
 
     <VirtualHost *>
       ServerName eve-traders-handbook
@@ -55,7 +60,9 @@ Using a virtual host allows you to give the application its own fake URL. In a t
       </Directory>
     </VirtualHost>
 
-Replace the paths above with the path to where you installed the application - but make sure you include the `/public` at the end! Save the file and restart Apache (stop and start the servers).
+You may also have to uncomment a line above that reads `NameVirtualHost *:80`.
+
+Replace the paths above with the path to where you installed the application - but make sure you include the `/public` at the end! Note that on Windows the DocumentRoot and Directory values will use Windows file structure, e.g. `C:\path\to\app\eve-traders-handbook\public`. Save the file and restart Apache (stop and start the servers).
 
 We also need to tell the browser where to find our new website. Open up the hosts file - on OSX it is at `/etc/hosts`, and on Windows it is usually at `C:\WINDOWS\System32\drivers\etc\hosts`. For other platforms, [Wikipedia has a handy list](http://en.wikipedia.org/wiki/Hosts_%28file%29#Location_in_the_file_system).
 
@@ -63,13 +70,13 @@ At the bottom of the list of entries, add your new site:
 
     127.0.0.1    eve-traders-handbook
 
-Save the hosts file. Now you can open `http://eve-traders-handbook/` in a browser to load the application!
+Save the hosts file (if you have trouble saving the file on Windows, [see this support article](https://support.microsoft.com/en-gb/kb/923947)). Now you can open `http://eve-traders-handbook/` in a browser to load the application!
 
 ## Step 4: Setting up the database
 
 If everything has gone according to plan, you should now have a page that says "Whoops, looks like something went wrong." This is because we haven't told ETH what database to use.
 
-Open `http://localhost:8888/phpMyAdmin/` in a new tab. This is phpMyAdmin, a database management application that we will use to set up our data.
+Open `http://localhost:8888/phpMyAdmin/` (or `http://localhost/phpmyadmin/`) in a new tab. This is phpMyAdmin, a database management application that we will use to set up our data.
 
 First we need to create a database to use. Go to the Databases tab and enter a name for your database in the "Create database" form. Choose `utf8_unicode_ci` for Collation and click Create.
 
@@ -95,7 +102,7 @@ Now go to phpMyAdmin, select your new database, and go to the Import tab. Select
 
 Next we need to add the tables that are part of the ETH application. Still in phpMyAdmin's Import tab, select the `eth_database_setup.sql` file from the "eve-traders-handbook" folder. This will create all of the other tables used by the app; check that you now have tables named items, kills, profits, etc.
 
-Now we have to make sure our app can connect to the database. In a text editor, open the file `app/config/database.php`. Scroll down to around lines 58-60 - these are the connection settings for your MySQL database. You should update the database, username and password values to match the name you gave your database, and the username and password you use to access it (if you have installed MAMP/XAMPP this will be the default install values, often root/root).
+Now we have to make sure our app can connect to the database. In a text editor, open the file `app/config/database.php`. Scroll down to around lines 58-60 - these are the connection settings for your MySQL database. You should update the database, username and password values to match the name you gave your database, and the username and password you use to access it (if you have installed MAMP/XAMPP this will be the default install values; MAMP uses root/root and XAMPP uses root with an empty password).
 
 Visit your app page again. The "Whoops..." message should have disappeared, and now you have the ETH application displayed!
 
