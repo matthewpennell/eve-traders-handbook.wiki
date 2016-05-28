@@ -23,7 +23,7 @@ To check out the application:
 * Type `git clone git@github.com:matthewpennell/eve-traders-handbook.git` and hit Enter.
 * This will connect to the GitHub site and download the application into a new folder named "eve-traders-handbook". It could take a few minutes on slower connections.
 
-If this step does not work (for example you might receive an error about [Permission denied (publickey)](https://help.github.com/articles/error-permission-denied-publickey/)) you may not be able to locally clone the repository in this way. Alternative options include:
+If this step does not work (for example you might receive an error about [Permission denied (publickey)](https://help.github.com/articles/error-permission-denied-publickey/) - this means you need to fix the SSH key associated with your GitHub account) you may not be able to locally clone the repository in this way. Alternative options include:
 
 * Install [GitHub Desktop](https://desktop.github.com/) and clone the app by clicking on the "Clone or Download" button on the [app homepage](https://github.com/matthewpennell/eve-traders-handbook); or
 * Download [the .zip archive of the app](https://github.com/matthewpennell/eve-traders-handbook/archive/master.zip) and unzip it to a convenient location on your computer.
