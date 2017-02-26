@@ -116,7 +116,7 @@ Next, let's choose our home region. Start typing in the textbox to find your cho
 
 Now we are ready to choose which alliances to track. Start typing the name of your alliance in the box, and select it from the dropdown. You can select multiple alliances in this fashion. If you want to remove an entry, click on it in the list below the textbox.
 
-Finally, do the same with star systems.
+Finally, do the same with regions in which you want to track losses.
 
 When you are finished, click Save and Update. Click on the site name in the header to return to the main page.
 
